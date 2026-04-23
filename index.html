@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GK Challenge 2026 - Arjit Special</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+Sinhala:wght@400;700;900&display=swap');
+        body { font-family: 'Inter', 'Noto Sans Sinhala', sans-serif; overflow-x: hidden; overflow-y: auto; }
+        .glass-effect { background: rgba(30, 41, 59, 0.85); backdrop-filter: blur(12px); }
+        .summary-glass { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px); border: 2px solid rgba(59, 130, 246, 0.4); }
+        #progress-container:hover { cursor: pointer; height: 10px; transition: all 0.2s; }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white min-h-screen flex items-center justify-center p-4">
+
+    <audio id="bg-music-player" loop></audio>
+    <audio id="summary-music-player" loop></audio>
+
+    <div class="max-w-2xl w-full">
+        <div id="top-nav" class="flex justify-between items-center mb-4 px-2 hidden">
+            <button onclick="exitToMain()" class="p-2.5 rounded-full bg-red-500/20 border border-red-500/40 text-red-500 hover:bg-red-500/30 transition-all shadow-lg active:scale-90">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+            </button>
+            <div class="flex gap-3">
+                <button id="btn-5050" onclick="use5050()" class="p-2.5 rounded-full bg-blue-500/20 border border-blue-500/40 text-blue-400 hover:bg-blue-500/30 shadow-lg active:scale-90">
+                    <span class="text-[10px] font-black">50:50</span>
+                </button>
+                <button id="btn-summary" onclick="showSummary()" class="p-2.5 rounded-full bg-blue-500/20 border border-blue-500/40 text-blue-400 hover:bg-blue-500/30 shadow-lg active:scale-90">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="main-card" class="glass-effect rounded-3xl shadow-2xl p-6 border border-slate-700/50 relative overflow-hidden">
+            
+            <div id="start-screen" class="text-center py-4">
+                <div class="mb-4 inline-block p-2 rounded-full bg-blue-500/10 border border-blue-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold mb-2 text-blue-400">GK Challenge 2026</h1>
+                <p class="text-slate-400 mb-6 text-sm uppercase font-bold tracking-widest italic">Teaching Exam Special (150-200)</p>
+                
+                <div class="mb-8 p-3 rounded-xl bg-orange-500/10 border border-orange-500/30 inline-block pulse-animation">
+                    <p class="text-orange-400 text-xs font-bold uppercase tracking-tighter italic">Use Handsfree for Best Experience</p>
+                </div>
+
+                <button onclick="initQuiz()" class="block w-full bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-lg shadow-blue-600/20 mb-10">
+                    අභියෝගය අරඹන්න ➔
+                </button>
+
+                <div class="mt-4 border-t border-slate-700/50 pt-6 text-left">
+                    <h2 class="text-red-500 text-xs font-bold uppercase tracking-widest mb-4 flex items-center gap-2 underline underline-offset-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        අභියෝගයේ විශේෂාංග (GUIDE)
+                    </h2>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 bg-slate-900/50 p-3 rounded-lg border border-slate-800 text-[11px]">
+                            <span class="bg-blue-500 text-white px-1.5 py-0.5 rounded font-bold">01</span>
+                            <p class="text-slate-300"><strong class="text-white">Timer:</strong> තත්පර 60 ක කාලයකි. අවසන් වූ පසු පිළිතුරු දිය නොහැක.</p>
+                        </div>
+                        <div class="flex items-start gap-3 bg-slate-900/50 p-3 rounded-lg border border-slate-800 text-[11px]">
+                            <span class="bg-blue-500 text-white px-1.5 py-0.5 rounded font-bold">02</span>
+                            <p class="text-slate-300"><strong class="text-white">Help Icons:</strong> ඉහළින් ඇති 50/50 සහ Summary අයිකන එක් ප්‍රශ්නයකට එක් වරක් පමණක් පාවිච්චි කළ හැක.</p>
+                        </div>
+                        <div class="flex items-start gap-3 bg-slate-900/50 p-3 rounded-lg border border-slate-800 text-[11px]">
+                            <span class="bg-blue-500 text-white px-1.5 py-0.5 rounded font-bold">03</span>
+                            <p class="text-slate-300"><strong class="text-white">Summary:</strong> නිල් පැහැති කාඩ්පතින් Fact එක බලා රතු පාට NEXT බොත්තමෙන් මීළඟට යා හැක.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quiz-area" class="hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex flex-col">
+                        <span class="text-blue-400 font-bold text-[10px] uppercase tracking-widest italic">Challenge In Progress</span>
+                        <div id="timer-text" class="text-2xl font-mono font-bold text-orange-500">60</div>
+                    </div>
+                    <div class="w-12 h-12 relative flex items-center justify-center">
+                        <svg class="absolute w-full h-full transform -rotate-90">
+                            <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="3" fill="transparent" class="text-slate-700" />
+                            <circle id="timer-circle" cx="24" cy="24" r="20" stroke="currentColor" stroke-width="3" fill="transparent" stroke-dasharray="125.6" stroke-dashoffset="0" class="text-orange-500 transition-all duration-1000 ease-linear" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div id="progress-container" onclick="jumpToQuestion(event)" class="w-full bg-slate-700 h-1.5 rounded-full mb-6 overflow-hidden relative shadow-inner cursor-pointer">
+                    <div id="progress-bar" class="bg-blue-500 h-full transition-all duration-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]" style="width: 0%"></div>
+                </div>
+
+                <div id="quiz-box" class="relative">
+                    <div class="mb-3 flex justify-between items-center">
+                        <span class="bg-blue-600/20 text-blue-400 px-3 py-0.5 rounded-full text-[10px] font-bold">ප්‍රශ්නය <span id="current-index-display">1</span>/51</span>
+                        <span id="music-tag" class="text-slate-500 text-[9px] italic tracking-tighter uppercase animate-pulse">Arijit Singh Active</span>
+                    </div>
+                    
+                    <p id="question-display" class="text-lg md:text-xl font-medium leading-snug mb-6 min-h-[80px] text-slate-100"></p>
+                    <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6"></div>
+                    <div id="feedback" class="hidden p-3 rounded-xl font-bold text-center mb-4 border text-sm transition-all duration-300"></div>
+
+                    <div id="summary-card" class="hidden absolute top-0 left-0 w-full h-full summary-glass rounded-2xl p-5 z-20 flex flex-col justify-between animate-in fade-in zoom-in duration-300">
+                        <div>
+                            <span class="bg-blue-500 text-white px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest">Fact Summary</span>
+                            <p id="summary-text" class="text-white text-sm mt-4 leading-relaxed font-medium"></p>
+                        </div>
+                        <div class="flex justify-end gap-2">
+                             <button onclick="hideSummary()" class="bg-slate-700 hover:bg-slate-600 text-white p-2 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
+                             <button onclick="nextQuestion()" class="bg-red-600 hover:bg-red-500 text-white px-6 py-2 rounded-lg font-bold text-sm">මීළඟට ➔</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button id="next-btn-main" onclick="nextQuestion()" class="hidden bg-white text-slate-900 px-8 py-2 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition-all">මීළඟ ප්‍රශ්නය ➔</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="result-screen" class="hidden text-center py-6">
+                <h2 class="text-3xl font-bold mb-4 text-blue-400 uppercase tracking-tighter">Challenge Complete! 🏆</h2>
+                <div class="bg-blue-600/20 p-6 rounded-2xl mb-6 border border-blue-500/30 inline-block px-12">
+                    <span id="score-display" class="text-6xl font-bold">0</span><span class="text-xl text-slate-400"> / 51</span>
+                </div>
+                <button onclick="exitToMain()" class="block w-full bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-xl font-bold transition-all uppercase tracking-widest">ප්‍රධාන පිටුවට</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const playlist = [
+            "https://koshalworld.com/files/download/id/74119", "https://koshalworld.com/files/download/id/79832", 
+            "https://koshalworld.com/files/download/id/79827", "https://koshalworld.com/files/download/id/71192",
+            "https://koshalworld.com/files/download/id/13749", "https://koshalworld.com/files/download/id/76305",
+            "https://koshalworld.com/files/download/id/73699", "https://koshalworld.com/files/download/id/23991",
+            "https://koshalworld.com/files/download/id/9354", "https://koshalworld.com/files/download/id/9080"
+        ];
+        const summaryMusic = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3";
+
+        const quizData = [
+            { q: "වර්තමානයේ පළමු ශ්‍රේණියේ පන්තියක සිටිය හැකි උපරිම සිසුන් සංඛ්‍යාව කොපමණ ද?", options: ["35", "40", "45", "50"], a: "40", s: "උපරිම 40 කි. (සම්මුඛ පරීක්ෂණයෙන් 35 ක් සහ අමාත්‍යාංශ අනුමැතියෙන් 5 ක්)" },
+            { q: "පළමු ශ්‍රේණියට සිසුන් ඇතුලත් කිරීමේ දී වයස ගණනය කරනු ලබන දිනය කුමක් ද?", options: ["දෙසැම්බර් 31", "ජනවාරි 01", "ජනවාරි 31", "මාර්තු 31"], a: "ජනවාරි 31", s: "පළමු ශ්‍රේණියට සිසුන් ඇතුළත් කිරීමේදී වයස ගණනය කිරීම සඳහා ජනවාරි 31 පදනම් කරගනී." },
+            { q: "පළමු ශ්‍රේණියේ පන්තියක උපරිම සිසුන් ගණන 35 දක්වා අඩු කිරීමට තීරණය කළ කාලසීමාව?", options: ["2010-2015", "2016-2021", "2020-2025", "2015-2020"], a: "2016 සිට 2021", s: "අධිකරණ නියෝගයක් අනුව වසරකට එක බැගින් අඩුකර 2021 වන විට උපරිම සීමාව 35 දක්වා ගෙන ඒමට තීරණය විය." },
+            { q: "පාසල් ඇතුලත් කිරීමේ අල්ලස් පිළිබඳ පැමිණිලි කළ හැකි කෙටි දුරකථන අංකය කුමක් ද?", options: ["1919", "1929", "1954", "1990"], a: "1954", s: "අල්ලස් හෝ දූෂණ චෝදනා විමර්ශන කොමිෂන් සභාවේ කෙටි අංකය 1954 වේ." },
+            { q: "පාසල් ක්‍රීඩා සංගමයේ සභාපති ධූරයක් දැරිය හැක්කේ කා හට ද?", options: ["ඕනෑම ගුරුවරයෙකුට", "ක්‍රීඩා උපදේශකවරයෙකුට", "පළමු/දෙවන/තෙවන ශ්‍රේණියේ විදුහල්පතිවරයෙකුට", "කලාප අධ්‍යක්ෂට පමණි"], a: "පළමු/දෙවන/තෙවන ශ්‍රේණියේ විදුහල්පතිවරයෙකුට", s: "ශ්‍රී ලංකා අධ්‍යාපන පරිපාලන හෝ විදුහල්පති සේවයේ 1, 2, 3 ශ්‍රේණිවල විදුහල්පතිවරුන්ට පමණක් මෙම ධුරය දැරිය හැක." },
+            { q: "2019 දී ජාතික e-ඉගෙනුම් සම්පත් මධ්‍යස්ථානයක් පිහිටුවීමට ආධාර කළේ කුමන රජය ද?", options: ["ජපාන රජය", "කොරියානු ජනරජ රජය", "චීන රජය", "ඇමරිකානු රජය"], a: "කොරියානු ජනරජ රජය", s: "පරිගණක ආධාරක ඉගැන්වීම් සඳහා වන මෙම මධ්‍යස්ථානයට කොරියානු රජය ආධාර සපයන ලදී." },
+            { q: "ශ්‍රී ලංකාවේ ප්‍රථම සිවිල් සංවිධාන අධ්‍යාපන සම්මන්ත්‍රණය පැවැත්වූ වර්ෂය?", options: ["2010", "2012", "2015", "2018"], a: "2015", s: "2015 වසරේදී අධ්‍යාපන සංවර්ධන සංවිධානය මගින් මෙය පවත්වන ලදී." },
+            { q: "ශ්‍රී ලංකා පාසල් ක්‍රිකට් ඉතිහාසයේ පිතිකරුවෙකු ලබාගත් ඉහළම ලකුණු සංඛ්‍යාව (409) කා සතු ද?", options: ["කුසල් මෙන්ඩිස්", "නවෝද් පරණවිතාන", "චරිත් අසලංක", "දුනිත් වෙල්ලාලගේ"], a: "නවෝද් පරණවිතාන", s: "ගාල්ල මහින්ද විද්‍යාලයේ නවෝද් පරණවිතාන පාසල් ක්‍රිකට් ඉතිහාසයේ වැඩිම ලකුණු ලාභියායි." },
+            { q: "සිසුවියන්ගේ සනීපාරක්ෂක පහසුකම් වෙනුවෙන් 2021 ඇරඹූ වැඩසටහන කුමක් ද?", options: ["දියණිය", "ළඳැල්ල", "පුෂ්පය", "කුමරිය"], a: "දියණිය", s: "දුෂ්කර පාසල්වල සිසුවියන් වෙනුවෙන් 2021 මැයි මස 'දියණිය' වැඩසටහන ආරම්භ විය." },
+            { q: "ශ්‍රී ලංකාවේ FM විකාශන අධ්‍යාපන නාලිකාව ආරම්භ කළ වර්ෂය?", options: ["2019", "2020", "2021", "2022"], a: "2021", s: "කොවිඩ් වසංගතයත් සමඟ සිසුන්ගේ ඉගෙනුම් පහසුව සඳහා 2021 දී මෙය ආරම්භ විය." },
+            { q: "කෝවිඩ් සමයේ ඇරඹූ අධ්‍යාපනික රූපවාහිනී නාලිකාවේ නම කුමක්ද?", options: ["අධ්‍යාපන පියස", "නනස", "ගුරුගෙදර", "පාසල් ටීවී"], a: "ගුරුගෙදර", s: "2021 වසරේදී 'ගුරුගෙදර' රූපවාහිනී නාලිකාව අධ්‍යාපනික වැඩසටහන් සඳහා ආරම්භ කෙරිණි." },
+            { q: "විභාග දෙපාර්තමේන්තුවේ සේවාවන් ජංගම දුරකථනයෙන් ලබාගත හැකි App එක?", options: ["DOE Sri Lanka", "Exams Sri Lanka - DOE", "Examination Hub", "Sri Lanka Result"], a: "Exams Sri Lanka - DOE", s: "2021 දී ඩිජිටල් කරණ ප්‍රතිපත්තිය යටතේ භාෂා ත්‍රිත්වයෙන්ම මෙය හඳුන්වා දෙන ලදී." },
+            { q: "GIT නියාමන පරීක්ෂණය ප්‍රථම වරට Online පරීක්ෂණයක් ලෙස පැවැත්වූ වර්ෂය?", options: ["2016", "2017", "2018", "2019"], a: "2018", s: "2018 වසරේදී ප්‍රථම වරට GIT විභාගය මාර්ගගත ක්‍රමයට පවත්වන ලදී." },
+            { q: "ලෝක තරුණ විද්‍යා සමුළුවට ශ්‍රී ලංකාවට පළමුවරට අවස්ථාව හිමි වූයේ?", options: ["2015", "2016", "2018", "2020"], a: "2018", s: "රුසියාවේ පැවති මෙහිදී කොළඹ නාලන්දා විද්‍යාලයේ රඛිදු රන්දිව් දක්ෂතම තරුණ විද්‍යාඥයා බවට පත් විය." },
+            { q: "ශ්‍රී ලංකාවේ ප්‍රථම 'විද්‍යා පියස' පිහිටා තිබෙන්නේ කොහේද?", options: ["කොළඹ", "අනුරාධපුරය", "මහවැලි", "නුවර"], a: "මහවැලි", s: "මෙරට ප්‍රථම විද්‍යා පියස මහවැලි ප්‍රදේශයේ ස්ථාපිත කර ඇත." },
+            { q: "ආගමික කෘති ආනයන තහනම ඉවත් වූයේ 2025 දීය. මෙය පැනවීමට හේතුව වූයේ?", options: ["කෝවිඩ් වසංගතය", "පාස්කු ප්‍රහාරය", "ආර්ථික අර්බුදය", "දේශපාලන වෙනස"], a: "ශ්‍රී ලංකාවේ පාස්කු දින ත්‍රස්තවාදී ප්‍රහාරය (2019)", s: "2019 පාස්කු ප්‍රහාරයෙන් පසු පැනවූ මෙම තහනම 2025 දී ඉවත් කරන ලදී." },
+            { q: "ශ්‍රී ලංකාවේ ප්‍රථම e-පුස්තකාලය පිහිටා තිබෙන්නේ කොහේද?", options: ["කොළඹ", "අනුරාධපුරය", "මහනුවර", "යාපනය"], a: "අනුරාධපුරයේ", s: "මෙරට ප්‍රථම විද්‍යුත් (e) පුස්තකාලය අනුරාධපුර දිස්ත්‍රික්කයේ පිහිටා ඇත." },
+            { q: "විශ්ව විද්‍යාල අපේක්ෂකයින්ට මුල්ම වරට නායකත්ව පුහුණුවක් දුන් වර්ෂය?", options: ["2005", "2008", "2011", "2015"], a: "2011", s: "2011 වසරේදී එස්.බී. දිසානායක ඇමතිතුමා යටතේ මෙම නායකත්ව පුහුණුව ආරම්භ විය." },
+            { q: "ශ්‍රී ලංකා රොබෝ තාක්ෂණ හා නව නිපැයුම් තරගාවලිය ප්‍රධාන තේමා කීයක් යටතේ පවත්වයි ද?", options: ["01", "02", "03", "04"], a: "02", s: "තේමා 02 කි: 1. රොබෝ තාක්ෂණ තරගාවලිය 2. නව නිර්මාණ තරගාවලිය." },
+            { q: "ගෝලීය සුහුරු අධ්‍යාපන සමුළුව - 2025 පැවැත්වුණේ කොහේද?", options: ["ශ්‍රී ලංකාව", "චීනය", "රුසියාව", "ඇමරිකාව"], a: "චීනය", s: "චීනයේ බීජිං නෝමල් විශ්වවිද්‍යාලය හා යුනෙස්කෝව එක්ව මෙය පවත්වන ලදී." },
+            { q: "Drone නියමු පාඨමාලාවක් ශ්‍රී ලංකාවේ ප්‍රථම වරට ආරම්භ කළ වර්ෂය?", options: ["2020", "2021", "2023", "2025"], a: "2023", s: "2023 වසරේදී මෙරට ප්‍රථම වෘත්තීය ඩ්‍රෝන නියමු පාඨමාලාව ආරම්භ විය." },
+            { q: "ඩ්‍රෝන නියමුවන් සඳහා NVQ සහතික පත් පිරිනැමීම ඇරඹූ වර්ෂය?", options: ["2023", "2024", "2025", "2026"], a: "2025", s: "2025 වසරේ සිට ඩ්‍රෝන නියමුවන් සඳහා NVQ 3 සහ 4 සහතික පිරිනැමේ." },
+            { q: "ඩ්‍රෝන පුහුණුව සඳහා NVQ සහතික ලබාදෙන ලංකාවේ ඇති එකම ආයතනය?", options: ["Vocational Training Authority", "German Tech", "IGAS ඇකඩමිය", "NAITA"], a: "IGAS ඇකඩමියයි.", s: "මෙරට ප්‍රථම වෘත්තීය ඩ්‍රෝන නියමුවන් පුහුණු කරන ආයතනය IGAS ඇකඩමියයි." },
+            { q: "සෑම පරිපාලන දිස්ත්‍රික්කයකම තිබිය යුතු අවම ක්‍රීඩා පාසල් සංඛ්‍යාව?", options: ["01", "02", "03", "05"], a: "01", s: "ප්‍රමිතිය අනුව සෑම දිස්ත්‍රික්කයකටම අවම වශයෙන් එක ක්‍රීඩා පාසලක් තිබිය යුතුය." },
+            { q: "ක්‍රීඩා පාසලක පුහුණුව අනිවාර්ය කර ඇති ක්‍රීඩාව කුමක්ද?", options: ["ක්‍රිකට්", "පාපන්දු", "මලල ක්‍රීඩා", "වොලිබෝල්"], a: "මලල ක්‍රීඩා", s: "මලල ක්‍රීඩා පුහුණුව සෑම ක්‍රීඩා පාසලකම අනිවාර්ය වේ." },
+            { q: "සිසුන් අනිවාර්යයෙන්ම නේවාසිකව (Hostel) සිටිය යුතු පාසල් වර්ගය?", options: ["ජාතික පාසල්", "ක්‍රීඩා පාසල්", "විද්‍යාපීඨ", "සුහුරු පාසල්"], a: "ක්‍රීඩා පාසල්", s: "ක්‍රීඩා පාසල්වල පුහුණුව ලබන සිසුන් අනිවාර්යයෙන් නේවාසිකව සිටිය යුතුය." },
+            { q: "සුහුරු පාසල් (Smart School) ව්‍යාපෘතිය සඳහා තෝරාගත් නියමු පාසල් ගණන?", options: ["10", "25", "50", "100"], a: "25", s: "මුල් අදියරේදී නියමු ව්‍යාපෘතිය සඳහා පාසල් 25 ක් තෝරා ගන්නා ලදී." },
+            { q: "අධ්‍යාපනය ජීවත් වීමට වාතය මෙන් අවශ්‍ය බව පැවසුවේ?", options: ["ලියෝ ටෝල්ස්ටෝයි", "මහත්මා ගාන්ධි", "නෙල්සන් මැන්ඩෙලා", "ජෝන් ඩීවී"], a: "ලියෝ ටෝල්ස්ටෝයි", s: "ලියෝ ටෝල්ස්ටෝයි පවසා ඇත්තේ ජීවත් වීමට අධ්‍යාපනය අතිශය අත්‍යවශ්‍ය සාධකයක් බවයි." },
+            { q: "ක්‍රමයෙන් අභාවයට යමින් පවතින මෙරට පාසල් වර්ගය කුමක්ද?", options: ["ග්‍රාමීය පාසල්", "වතු පාසල්", "පිරිවෙන්", "විශේෂ පාසල්"], a: "වතු පාසල්", s: "සංඛ්‍යාලේඛන අනුව වතු පාසල් වැසී යාමේ අවදානමකට ලක්ව ඇත." },
+            { q: "ISBN අංකයක් අංක කීයකින් සමන්විත වේද?", options: ["10", "12", "13", "15"], a: "13", s: "International Standard Book Number (ISBN) අංක 13 කින් සමන්විත වේ." },
+            { q: "කැන්ටබරි ක්‍රයිස්ට්චර්ච් විශ්වවිද්‍යාලයෙන් උපහාර ලැබූ ලාංකික නාහිමියන්?", options: ["ධම්මජීව නාහිමි", "කිරින්දේ අස්සජි නාහිමි", "සෝම හිමි", "අනුනායක හිමි"], a: "කිරින්දේ අස්සජි නාහිමි", s: "අධ්‍යාපනික නායකත්වය උදෙසා 'ජීවිතයේ එක් වරක් පමණක් පිදෙන' උපහාරය උන්වහන්සේට පිරිනැමිණි." },
+            { q: "විෂ මත්ද්‍රව්‍ය උවදුරට එරෙහි ප්‍රථම ඒකාබද්ධ ජාතික මෙහෙයුම?", options: ["සුව සවිය", "මත් විරෝධී පවුර", "රටම එකට", "දැයට හිතැති"], a: "රටම එකට", s: "මත්ද්‍රව්‍ය මර්දනය සඳහා දියත් කළ ප්‍රධාන මෙහෙයුම 'රටම එකට' ලෙස හැඳින්වේ." },
+            { q: "එල්නිනෝ තත්වය නිසා දියත් කළ පාසල් බලශක්ති වැඩසටහනේ තේමාව?", options: ["අද අරපිරිමැස්ම", "බලශක්ති සවිය", "එක්වෙමු - එළිය දෙමු", "පරිසර හිතකාමී හෙටක්"], a: "එක්වෙමු - එළිය දෙමු", s: "පාසල් බලශක්ති සුරක්ෂිතතාවය සඳහා මෙම තේමාව යටතේ වැඩසටහන් ක්‍රියාත්මක විය." },
+            { q: "අධ්‍යාපන සමුපකාර සමිතිය ආරම්භ කළ වර්ෂය?", options: ["1920", "1930", "1945", "1950"], a: "1930", s: "ලංකා ගුරුසේවා සංගමය මගින් 1930 දී අධ්‍යාපන සමුපකාරය ආරම්භ කරන ලදී." },
+            { q: "2024 වසරේ සාහිත්‍යය සඳහා නොබෙල් ත්‍යාගය ලැබූ ලේඛකයා?", options: ["හන් කාන්", "ලස්ලෝ ක්‍රස්නහෝර්කායි", "ජෝන් ෆොසේ", "ගැබ්රියෙල් මාකේස්"], a: "හන්ගේරියානු ලේඛක ලස්ලෝ ක්‍රස්නහෝර්කායි", s: "2024 වසරේ සාහිත්‍ය නොබෙල් ත්‍යාගය හන්ගේරියානු ජාතික ලේඛකයෙකුට හිමි විය." },
+            { q: "'උගත මනා ශිල්පයමයි මතු රැකෙනා' යන කවිය අඩංගු ග්‍රන්ථය?", options: ["ලෝවැඩ සඟරාව", "සුභාෂිතය", "කුස ජාතකය", "කාව්‍යශේඛරය"], a: "සුභාෂිතය", s: "අලගියවන්න මුඛවෙටි තුමන් රචනා කළ සුභාෂිතයේ මෙම ප්‍රකට කවිය අඩංගු වේ." },
+            { q: "වර්තමාන 'රාජකීය විද්‍යාලය' අතීතයේ හැඳින්වූයේ කුමන නමකින්ද?", options: ["ශාන්ත තෝමස්", "කොළඹ ඇකඩමිය", "වෙස්ලි විද්‍යාලය", "මල්පියස"], a: "කොළඹ ඇකඩමිය", s: "1835 දී කොළඹ ඇකඩමිය ලෙස ඇරඹුණු මෙය පසුව රාජකීය විද්‍යාලය බවට පත් විය." },
+            { q: "අධ්‍යාපන 'විද්‍යාපීඨ වර්ෂය' ලෙස නම් කළ වර්ෂය කුමක්ද?", options: ["2010", "2012", "2015", "2018"], a: "2015", s: "2015 වසර විද්‍යාපීඨ වර්ෂය ලෙස නම් කර විශේෂ වැඩසටහන් ක්‍රියාත්මක විය." },
+            { q: "2025 දී පැවති 17 වන අන්තර් විද්‍යාපීඨ ක්‍රීඩා උළෙලේ ශූරතාවය ලැබුවේ?", options: ["හාපිටිගම", "වවුනියාව", "ඌව", "බියගම"], a: "ඌව ජාතික අධ්‍යාපන විද්‍යා පීඨයට", s: "බියගම පැවති මෙවර ක්‍රීඩා උළෙලේ සමස්ත ශූරතාව ඌව විද්‍යාපීඨයට හිමි විය." },
+            { q: "පාසල් දිනකට ව්‍යායාම සඳහා වෙන් කළ යුතු අනිවාර්ය කාලය?", options: ["විනාඩි 10", "විනාඩි 20", "විනාඩි 30", "පැය 01"], a: "විනාඩි 20 ක කාලයක්", s: "සෑම පාසලකම උදෑසන විනාඩි 20 ක් ශාරීරික ව්‍යායාම සඳහා වෙන් කළ යුතුය." },
+            { q: "පිහිටුවීමට නියමිත 'අධ්‍යාපන සභාවේ' ප්‍රධාන වගකීම?", options: ["විභාග පැවැත්වීම", "පොත් මුද්‍රණය", "අධ්‍යාපන වෘත්තිකයින්ගේ ප්‍රමිතිය ඉහළ නැංවීම", "ක්‍රීඩා පුහුණුව"], a: "අධ්‍යාපන වෘත්තිකයින්ගේ ප්‍රමිතිය ඉහල නැංවීම", s: "ගුරු සහ විදුහල්පති වෘත්තීය ගැටලු විසඳීම හා ප්‍රමිතිය රැකීම මෙහි අරමුණයි." },
+            { q: "ගුරුවරුන් සඳහා වන කාර්යක්ෂමතා කඩඉම් සංඛ්‍යාව කොපමණද?", options: ["01", "02", "03", "05"], a: "03", s: "ගුරු සේවයේ I, II සහ III ලෙස කාර්යක්ෂමතා කඩඉම් 03 ක් පවතී." },
+            { q: "ගුරු සේවා ව්‍යවස්ථාවේ 3 වන සංශෝධනය සිදු කළ වර්ෂය?", options: ["2019", "2021", "2024", "2025"], a: "2025", s: "ව්‍යවස්ථාව මුලින් 2019 දී ද, දෙවනුව 2021 දී ද, තෙවනුව 2025 දී ද සංශෝධනය විය." },
+            { q: "උසස් පෙළ කලා විෂය ධාරාවට කොරියන් භාෂාව එක් කළ වර්ෂය?", options: ["2015", "2018", "2021", "2023"], a: "2021", s: "2021 වසරේ සිට කොරියන් භාෂාව උසස් පෙළ සඳහා තෝරාගත හැකි විය." },
+            { q: "සාමාන්‍ය පෙළ විෂය මාලාවට කොරියන් භාෂාව එක් කළ වර්ෂය?", options: ["2010", "2015", "2018", "2020"], a: "2015", s: "2015 වසරේදී සාමාන්‍ය පෙළ සඳහා කොරියන් භාෂාව විෂය මාලාවට එක් විය." },
+            { q: "ශ්‍රී ලංකාවේ ප්‍රධාන විවෘත විශ්ව විද්‍යාල ශාඛාව පිහිටියේ?", options: ["කොළඹ", "නාවල", "පෑලියගොඩ", "මහරගම"], a: "නාවල", s: "ප්‍රධාන විවෘත විශ්වවිද්‍යාල පරිශ්‍රය නාවල පිහිටා ඇත." },
+            { q: "Z-score ක්‍රමයේ නිර්මාතෘවරයා කවුද?", options: ["කන්නන්ගර", "රැල්ෆ් තට්ල් කරුණාරත්න", "ලක්ෂ්මන් ජයතිලක", "පවුලෝ ෆ්‍රෙයරේ"], a: "රැල්ෆ් තට්ල් කරුණාරත්න", s: "ශ්‍රී ලංකාවට Z-score ක්‍රමය හඳුන්වා දීමට මූලික වූයේ ඔහුයි." },
+            { q: "අධ්‍යාපන බැංකු සංකල්පය (Banking concept) හඳුන්වා දුන්නේ?", options: ["John Dewey", "Piaget", "Paulo Freire", "Vygotsky"], a: "පවුලෝ ෆ්‍රෙයරේ", s: "විවේචනාත්මක අධ්‍යාපන විද්‍යාවේ පියා වන පවුලෝ ෆ්‍රෙයරේ මෙය හඳුන්වා දෙන ලදී." },
+            { q: "හෙන්රි ෆිෂෙල් (Henry Fischel) ප්‍රකට වන්නේ කුමක් නිසාද?", options: ["නිදහස් අධ්‍යාපනය", "නව හෝඩිය", "නූතන විභාග ක්‍රමය", "විෂයමාලා සංවර්ධනය"], a: "නූතන විභාග ක්‍රමය", s: "ඔහු නූතන විභාග ක්‍රමයේ නිර්මාතෘවරයා ලෙස ඉතිහාසයට එක්වේ." },
+            { q: "ISBN 13 අංකය හඳුන්වනු ලබන පූර්ණ නාමය?", options: ["International Standard Book Name", "International Standard Book Number", "Internal Serial Book Number", "Instant System Book Number"], a: "International Standard Book Number", s: "මෙය පොත් හඳුනාගැනීම සඳහා ජාත්‍යන්තරව භාවිතා කරන ප්‍රමිතිගත අංකයයි." }
+        ];
+
+        let currentIdx = 0, score = 0, timer = 60, timerInterval, helpUsed = false;
+        const synth = window.speechSynthesis;
+        const music = document.getElementById('bg-music-player');
+        const sMusic = document.getElementById('summary-music-player');
+
+        function exitToMain() {
+            clearInterval(timerInterval);
+            music.pause(); sMusic.pause();
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('top-nav').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+            currentIdx = 0; score = 0;
+        }
+
+        function initQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-area').classList.remove('hidden');
+            document.getElementById('top-nav').classList.remove('hidden');
+            music.src = playlist[0];
+            music.volume = 0.12;
+            music.play();
+            sMusic.src = summaryMusic;
+            loadQuestion();
+        }
+
+        function speakQuiz(text) {
+            synth.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'si-LK';
+            msg.rate = 0.95;
+            music.volume = 0.03;
+            msg.onend = () => { if(document.getElementById('summary-card').classList.contains('hidden')) music.volume = 0.12; };
+            synth.speak(msg);
+        }
+
+        function loadQuestion() {
+            clearInterval(timerInterval);
+            timer = 60; helpUsed = false;
+            updateTimerUI();
+            hideSummary();
+            music.src = playlist[currentIdx % playlist.length];
+            music.play();
+
+            const data = quizData[currentIdx];
+            document.getElementById('current-index-display').innerText = currentIdx + 1;
+            document.getElementById('question-display').innerText = data.q;
+            document.getElementById('progress-bar').style.width = ((currentIdx + 1) / quizData.length * 100) + "%";
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            document.getElementById('next-btn-main').classList.add('hidden');
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('btn-5050').classList.remove('opacity-50');
+            document.getElementById('btn-summary').classList.remove('opacity-50');
+
+            data.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn p-3 text-left glass-effect border border-slate-700 rounded-xl hover:border-blue-500 transition-all duration-200 hover:bg-blue-600/10 w-full active:scale-95 text-sm font-medium";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(opt, btn);
+                grid.appendChild(btn);
+            });
+
+            startTimer();
+            setTimeout(() => speakQuiz(`ප්‍රශ්න අංක ${currentIdx + 1}`), 800);
+        }
+
+        function use5050() {
+            if (helpUsed || !document.getElementById('summary-card').classList.contains('hidden')) return;
+            const data = quizData[currentIdx];
+            let removed = 0;
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(btn => {
+                if (btn.innerText !== data.a && removed < 2) {
+                    btn.classList.add('border-yellow-500', 'text-yellow-500', 'opacity-20');
+                    btn.disabled = true;
+                    removed++;
+                }
+            });
+            document.getElementById('btn-5050').classList.add('opacity-50');
+            helpUsed = true;
+        }
+
+        function showSummary() {
+            if (!document.getElementById('summary-card').classList.contains('hidden')) {
+                hideSummary();
+                return;
+            }
+            document.getElementById('summary-text').innerText = quizData[currentIdx].s;
+            document.getElementById('summary-card').classList.remove('hidden');
+            music.pause();
+            sMusic.volume = 0.25;
+            sMusic.play();
+            document.getElementById('btn-summary').classList.add('opacity-50');
+        }
+
+        function hideSummary() {
+            document.getElementById('summary-card').classList.add('hidden');
+            sMusic.pause();
+            if(!document.getElementById('quiz-area').classList.contains('hidden')) {
+                music.play();
+                music.volume = 0.12;
+            }
+            document.getElementById('btn-summary').classList.remove('opacity-50');
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timer--;
+                updateTimerUI();
+                if (timer <= 0) { clearInterval(timerInterval); handleTimeUp(); }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            document.getElementById('timer-text').innerText = timer;
+            const circle = document.getElementById('timer-circle');
+            const offset = (timer / 60) * 125.6;
+            circle.style.strokeDashoffset = 125.6 - offset;
+        }
+
+        function checkAnswer(selected, btn) {
+            clearInterval(timerInterval);
+            const correct = quizData[currentIdx].a;
+            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+            if (selected === correct) {
+                score++;
+                btn.classList.add('bg-emerald-600/40', 'border-emerald-500');
+                showFeedback("නිවැරදියි! ✅", "bg-emerald-500/20 text-emerald-400 border-emerald-500/30");
+            } else {
+                btn.classList.add('bg-red-600/40', 'border-red-500');
+                showFeedback(`වැරදියි. නිවැරදි පිළිතුර: ${correct}`, "bg-red-500/20 text-red-400 border-red-500/30");
+            }
+            document.getElementById('next-btn-main').classList.remove('hidden');
+        }
+
+        function handleTimeUp() {
+            const correct = quizData[currentIdx].a;
+            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+            showFeedback(`කාලය අවසන්!`, "bg-orange-500/20 text-orange-400 border-orange-500/30 shadow-lg");
+            document.getElementById('next-btn-main').classList.remove('hidden');
+        }
+
+        function showFeedback(text, classes) {
+            const fb = document.getElementById('feedback');
+            fb.innerText = text; fb.className = `p-3 rounded-xl font-bold text-center mb-4 border text-sm ${classes}`;
+            fb.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentIdx < quizData.length - 1) { currentIdx++; loadQuestion(); }
+            else { showFinalResults(); }
+        }
+
+        function jumpToQuestion(event) {
+            const rect = document.getElementById('progress-container').getBoundingClientRect();
+            currentIdx = Math.floor(((event.clientX - rect.left) / rect.width) * quizData.length);
+            loadQuestion();
+        }
+
+        function showFinalResults() {
+            music.pause(); sMusic.pause();
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('top-nav').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('score-display').innerText = score;
+        }
+    </script>
+</body>
+</html>
