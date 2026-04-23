@@ -100,7 +100,7 @@
 
                 <div id="quiz-box" class="relative">
                     <div class="mb-3 flex justify-between items-center">
-                        <span class="bg-blue-600/20 text-blue-400 px-3 py-0.5 rounded-full text-[10px] font-bold">ප්‍රශ්නය <span id="current-index-display">1</span>/51</span>
+                        <span class="bg-blue-600/20 text-blue-400 px-3 py-0.5 rounded-full text-[10px] font-bold">ප්‍රශ්නය <span id="current-index-display">1</span>/50</span>
                         <span id="music-tag" class="text-slate-500 text-[9px] italic tracking-tighter uppercase animate-pulse">Arijit Singh Active</span>
                     </div>
                     
@@ -128,7 +128,9 @@
             <div id="result-screen" class="hidden text-center py-6">
                 <h2 class="text-3xl font-bold mb-4 text-blue-400 uppercase tracking-tighter">Challenge Complete! 🏆</h2>
                 <div class="bg-blue-600/20 p-6 rounded-2xl mb-6 border border-blue-500/30 inline-block px-12">
-                    <span id="score-display" class="text-6xl font-bold">0</span><span class="text-xl text-slate-400"> / 51</span>
+                    <span id="score-display" class="text-6xl font-bold">0</span><span class="text-xl text-slate-400"> / 50
+                    
+                    </span>
                 </div>
                 <button onclick="exitToMain()" class="block w-full bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-xl font-bold transition-all uppercase tracking-widest">ප්‍රධාන පිටුවට</button>
             </div>
@@ -137,18 +139,18 @@
 
     <script>
         const playlist = [
-            "https://koshalworld.com/files/download/id/74119", "https://koshalworld.com/files/download/id/79832", 
-            "https://koshalworld.com/files/download/id/79827", "https://koshalworld.com/files/download/id/71192",
-            "https://koshalworld.com/files/download/id/13749", "https://koshalworld.com/files/download/id/76305",
-            "https://koshalworld.com/files/download/id/73699", "https://koshalworld.com/files/download/id/23991",
-            "https://koshalworld.com/files/download/id/9354", "https://koshalworld.com/files/download/id/9080"
+            "https://koshalworld.com/files/download/id/74119", "https://koshalworld.com/files/download/id/79832", "https://koshalworld.com/files/download/id/71749",
+            "https://koshalworld.com/files/download/id/79827", "https://koshalworld.com/files/download/id/71192","https://koshalworld.com/files/download/id/71754",
+            "https://koshalworld.com/files/download/id/13749", "https://koshalworld.com/files/download/id/76305","https://koshalworld.com/files/download/id/46211",
+            "https://koshalworld.com/files/download/id/73699", "https://koshalworld.com/files/download/id/23991","https://koshalworld.com/files/download/id/24866",
+            "https://koshalworld.com/files/download/id/9354", "https://koshalworld.com/files/download/id/9080","https://koshalworld.com/files/download/id/46214"
         ];
         const summaryMusic = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3";
 
         const quizData = [
             { q: "වර්තමානයේ පළමු ශ්‍රේණියේ පන්තියක සිටිය හැකි උපරිම සිසුන් සංඛ්‍යාව කොපමණ ද?", options: ["35", "40", "45", "50"], a: "40", s: "උපරිම 40 කි. (සම්මුඛ පරීක්ෂණයෙන් 35 ක් සහ අමාත්‍යාංශ අනුමැතියෙන් 5 ක්)" },
             { q: "පළමු ශ්‍රේණියට සිසුන් ඇතුලත් කිරීමේ දී වයස ගණනය කරනු ලබන දිනය කුමක් ද?", options: ["දෙසැම්බර් 31", "ජනවාරි 01", "ජනවාරි 31", "මාර්තු 31"], a: "ජනවාරි 31", s: "පළමු ශ්‍රේණියට සිසුන් ඇතුළත් කිරීමේදී වයස ගණනය කිරීම සඳහා ජනවාරි 31 පදනම් කරගනී." },
-            { q: "පළමු ශ්‍රේණියේ පන්තියක උපරිම සිසුන් ගණන 35 දක්වා අඩු කිරීමට තීරණය කළ කාලසීමාව?", options: ["2010-2015", "2016-2021", "2020-2025", "2015-2020"], a: "2016 සිට 2021", s: "අධිකරණ නියෝගයක් අනුව වසරකට එක බැගින් අඩුකර 2021 වන විට උපරිම සීමාව 35 දක්වා ගෙන ඒමට තීරණය විය." },
+            { q: "පළමු ශ්‍රේණියේ පන්තියක උපරිම සිසුන් ගණන 35 දක්වා අඩු කිරීමට තීරණය කළ කාලසීමාව?", options: ["2010-2015", "2016-2021", "2020-2025", "2015-2020"], a: "2016-2021", s: "අධිකරණ නියෝගයක් අනුව වසරකට එක බැගින් අඩුකර 2021 වන විට උපරිම සීමාව 35 දක්වා ගෙන ඒමට තීරණය විය." },
             { q: "පාසල් ඇතුලත් කිරීමේ අල්ලස් පිළිබඳ පැමිණිලි කළ හැකි කෙටි දුරකථන අංකය කුමක් ද?", options: ["1919", "1929", "1954", "1990"], a: "1954", s: "අල්ලස් හෝ දූෂණ චෝදනා විමර්ශන කොමිෂන් සභාවේ කෙටි අංකය 1954 වේ." },
             { q: "පාසල් ක්‍රීඩා සංගමයේ සභාපති ධූරයක් දැරිය හැක්කේ කා හට ද?", options: ["ඕනෑම ගුරුවරයෙකුට", "ක්‍රීඩා උපදේශකවරයෙකුට", "පළමු/දෙවන/තෙවන ශ්‍රේණියේ විදුහල්පතිවරයෙකුට", "කලාප අධ්‍යක්ෂට පමණි"], a: "පළමු/දෙවන/තෙවන ශ්‍රේණියේ විදුහල්පතිවරයෙකුට", s: "ශ්‍රී ලංකා අධ්‍යාපන පරිපාලන හෝ විදුහල්පති සේවයේ 1, 2, 3 ශ්‍රේණිවල විදුහල්පතිවරුන්ට පමණක් මෙම ධුරය දැරිය හැක." },
             { q: "2019 දී ජාතික e-ඉගෙනුම් සම්පත් මධ්‍යස්ථානයක් පිහිටුවීමට ආධාර කළේ කුමන රජය ද?", options: ["ජපාන රජය", "කොරියානු ජනරජ රජය", "චීන රජය", "ඇමරිකානු රජය"], a: "කොරියානු ජනරජ රජය", s: "පරිගණක ආධාරක ඉගැන්වීම් සඳහා වන මෙම මධ්‍යස්ථානයට කොරියානු රජය ආධාර සපයන ලදී." },
